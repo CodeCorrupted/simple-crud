@@ -5,8 +5,10 @@ Altas, Bajas, Modificaciones y Lecturas). El proyecto implementa una arquitectur
 desacoplada y se encuentra desplegado sobre infraestructura en la nube (GCP) utilizando un 
 esquema de red VPC privada con proxy inverso.
 
-Si necesitas el enlace del proyecto, por favor, pídemelo! (hasta el 23/10/2026, que es cuando
-se acaba mis créditos en GCP, de la cuenta gratuita)
+> 🇬🇧 **English Version / Versión en Inglés:** Ver [README.md](README.md).
+
+*Si necesitas el enlace del proyecto, por favor, pídemelo! (hasta el 23/10/2026, que es cuando
+se acaba mis créditos en GCP, de la cuenta gratuita)*
 
 ---
 
@@ -20,6 +22,7 @@ se acaba mis créditos en GCP, de la cuenta gratuita)
 * **Gestor de Dependencias:** Maven
 * **Servidor Web / Proxy:** Nginx (Reverse Proxy) + Apache Tomcat (Embebido)
 * **Infraestructura Cloud:** Google Cloud Platform (GCP VPC, Compute Engine)
+* **Contenedores:** Docker / Docker Compose (Entorno de desarrollo efímero)
 
 ---
 
@@ -68,9 +71,41 @@ subred pública (`public-net`) donde reside la aplicación web.
 ### Prerrequisitos
 * **Java JDK 21** o superior.
 * **Apache Maven 3.8+**.
-* Instancia local de **MariaDB**.
+* **Docker & Docker Compose** (Recomendado para una rápida configuración de la base de datos) O una instalación local de **MariaDB**.
 
-### Pasos
+### Opción A: Configuración Rápida de Desarrollo con Docker (Recomendado)
+
+Puedes levantar rápidamente un **contenedor efímero de MariaDB** precargado con datos de prueba utilizando Docker Compose.
+
+> ⚠️ **Nota sobre la Persistencia de Datos:** Esta configuración de contenedor está diseñada específicamente para **pruebas locales y desarrollo**. Monta el archivo `script/init.sql` para inicializar el esquema y los registros de prueba al arrancar, pero **los datos no son persistentes** (no hay un volumen mapeado a `/var/lib/mysql`). Al detener el contenedor, la base de datos volverá a su estado inicial.
+
+1. **Iniciar el Contenedor de la Base de Datos:**
+   ```bash
+   docker compose up -d
+   ```
+   *Esto iniciará un contenedor de MariaDB en el puerto 3306 con la base de datos `zona_fit_db`, el usuario `usuario_web` y 
+   los datos semilla iniciales.*
+
+2. Configurar las Propiedades de la Aplicación:
+   Asegúrate de que `src/main/resources/application.properties` coincida con las credenciales del entorno Docker:
+
+   ```Properties
+   spring.datasource.url=jdbc:mariadb://localhost:3306/zona_fit_db
+   spring.datasource.username=usuario_web
+   spring.datasource.password=1234
+   ```
+   
+3. Compilar y Ejecutar:
+   ```bash
+   mvn clean package
+   java -jar target/zona_fit-0.0.1-SNAPSHOT.jar
+   ```
+   
+4. Acceso a la Aplicación:
+   Abre tu navegador en `http://localhost:8080` (serás redirigido automáticamente a `/index.xhtml`).
+
+### Opción B: Configuración Manual Local (Sin Docker)
+
 1. **Clonar el repositorio:**
    ```bash
    git clone https://github.com/CodeCorrupted/simple-crud.git
