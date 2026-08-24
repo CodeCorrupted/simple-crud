@@ -1,0 +1,15 @@
+services:
+    mariadb-dev:
+        image: mariadb
+        container_name: mariadb-zona-fit
+        ports:
+            - "3306:3306"
+        environment:
+            MARIADB_ROOT_PASSWORD: root_pass
+            MARIADB_DATABASE: zona_fit_db
+            MARIADB_USER: usuario_web
+            MARIADB_PASSWORD: "1234"
+        volumes:
+            # Monta únicamente el script de inicialización para ejecutar el DDL al arrancar.
+            # No hay volúmenes para /var/lib/mysql, por lo que los datos NO persistirán.
+            - ./script/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
