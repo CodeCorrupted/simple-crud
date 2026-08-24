@@ -68,7 +68,7 @@ subred pública (`public-net`) donde reside la aplicación web.
 ### Prerrequisitos
 * **Java JDK 21** o superior.
 * **Apache Maven 3.8+**.
-* Instancia local de **MariaDB / MySQL**.
+* Instancia local de **MariaDB**.
 
 ### Pasos
 1. **Clonar el repositorio:**
@@ -79,8 +79,7 @@ subred pública (`public-net`) donde reside la aplicación web.
 2. **Configurar la base de datos:**
   Crea la base de datos localmente:
 
-  ```sql
-  SQL
+  ```SQL
   CREATE DATABASE zona_fit_db;
   ```
 
@@ -93,15 +92,15 @@ subred pública (`public-net`) donde reside la aplicación web.
   spring.datasource.password=tu_contraseña
   ```
 
-4. Compilar y Ejecutar:
+4. **Compilar y Ejecutar:**
   ```Bash
   mvn clean package
   java -jar target/zona_fit-0.0.1-SNAPSHOT.jar
   ```
 
-5. Acceso:
+5. **Acceso:**
    Abre tu navegador en `http://localhost:8080` (serás redirigido automáticamente a
-   `/src/main/resources/META-INF/resources/index.xhtml`).
+   `/index.xhtml`).
 
 👤 Autor
-Iván Gómez - Desarrollador Java & Administración de Sistemas Linux
+Iván Gómez - *Desarrollador Java & Administración de Sistemas Linux*
