@@ -18,6 +18,7 @@ A FULL STACK web application for managing gym members (Complete CRUD: Create, Re
 * **Build Tool:** Apache Maven
 * **Web Server / Proxy:** Nginx (Reverse Proxy) + Apache Tomcat (Embedded)
 * **Cloud Infrastructure:** Google Cloud Platform (GCP VPC, Compute Engine)
+* **Containerization:** Docker / Docker Compose (Ephemeral dev environment)
 
 ---
 
@@ -63,9 +64,39 @@ The application follows a clean **MVC** pattern deployed on cloud infrastructure
 ### Prerequisites
 * **Java JDK 21** or higher.
 * **Apache Maven 3.8+**.
-* Local **MariaDB** instance.
+* **Docker & Docker Compose** (Recommended for quick database setup) OR a local **MariaDB** installation.
 
-### Installation & Run
+### Option A: Quick Dev Setup with Docker (Recommended)
+
+You can spin up an isolated, **ephemeral MariaDB container** pre-populated with test data using Docker Compose.
+
+> ⚠️ **Note on Data Persistence:** This Docker container setup is designed specifically for **local testing and development**. It mounts `script/init.sql` to initialize the database schema and sample records upon startup, but **data is non-persistent** (no volume is mapped to `/var/lib/mysql`). Stopping the container will reset the database back to its initial seeded state.
+
+1. **Start the Database Container:**
+   ```bash
+   docker compose up -d
+   ```
+   *This starts a MariaDB container on port `3306` with the database `zona_fit_db`, user `usuario_web`, and initial seed data.*
+
+2. **Configure Application Properties:**
+   Ensure `src/main/resources/application.properties` matches the Docker environment credentials:
+
+   ```Properties
+   spring.datasource.url=jdbc:mariadb://localhost:3306/zona_fit_db
+   spring.datasource.username=usuario_web
+   spring.datasource.password=1234
+   ```
+
+3. **Build and Run:**
+   ```bash
+   mvn clean package
+   java -jar target/zona_fit-0.0.1-SNAPSHOT.jar
+   ```
+
+4. Access the Application:
+   Open your browser at `http://localhost:8080` (automatically redirects to `/index.xhtml`).
+
+### Option B: Manual Local Setup (Without Docker)
 
 1. **Clone the repository:**
    ```bash
